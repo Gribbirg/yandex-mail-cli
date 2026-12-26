@@ -1,0 +1,932 @@
+[
+  {
+    "command": "autoreply delete",
+    "summary": "Delete the automatic reply template",
+    "method": "DELETE",
+    "path": "/v1/mail/autoreply",
+    "docs": "https://yandex.ru/dev/yandex-360/mail/ru/api/autoreply/delete-autoreply",
+    "scope": "mail:autoreply.write",
+    "write": true
+  },
+  {
+    "command": "autoreply disable",
+    "summary": "Disable automatic replies",
+    "method": "POST",
+    "path": "/v1/mail/autoreply/disable",
+    "docs": "https://yandex.ru/dev/yandex-360/mail/ru/api/autoreply/disable-autoreply",
+    "scope": "mail:autoreply.write",
+    "write": true
+  },
+  {
+    "command": "autoreply enable",
+    "summary": "Enable automatic replies",
+    "method": "POST",
+    "path": "/v1/mail/autoreply/enable",
+    "docs": "https://yandex.ru/dev/yandex-360/mail/ru/api/autoreply/enable-autoreply",
+    "scope": "mail:autoreply.write",
+    "write": true
+  },
+  {
+    "command": "autoreply get",
+    "summary": "Get the automatic reply template",
+    "method": "GET",
+    "path": "/v1/mail/autoreply",
+    "docs": "https://yandex.ru/dev/yandex-360/mail/ru/api/autoreply/get-autoreply",
+    "scope": "mail:autoreply.read"
+  },
+  {
+    "command": "autoreply set",
+    "summary": "Save the automatic reply template and schedule",
+    "method": "PUT",
+    "path": "/v1/mail/autoreply",
+    "docs": "https://yandex.ru/dev/yandex-360/mail/ru/api/autoreply/put-autoreply",
+    "scope": "mail:autoreply.write",
+    "body": [
+      "autoreplies",
+      "ended_at",
+      "started_at"
+    ],
+    "required_body": [
+      "autoreplies"
+    ],
+    "write": true
+  },
+  {
+    "command": "blacklist add",
+    "summary": "Add a sender to the blacklist",
+    "method": "PUT",
+    "path": "/v1/mail/filters/blacklist/{email}",
+    "docs": "https://yandex.ru/dev/yandex-360/mail/ru/api/filters/put-filters-blacklist",
+    "scope": "mail:senders.write",
+    "write": true
+  },
+  {
+    "command": "blacklist list",
+    "summary": "List blocked senders",
+    "method": "GET",
+    "path": "/v1/mail/filters/blacklist",
+    "docs": "https://yandex.ru/dev/yandex-360/mail/ru/api/filters/get-filters-blacklist",
+    "scope": "mail:senders.read"
+  },
+  {
+    "command": "blacklist remove",
+    "summary": "Remove a sender from the blacklist",
+    "method": "DELETE",
+    "path": "/v1/mail/filters/blacklist/{email}",
+    "docs": "https://yandex.ru/dev/yandex-360/mail/ru/api/filters/delete-filters-blacklist",
+    "scope": "mail:senders.write",
+    "write": true
+  },
+  {
+    "command": "counters get",
+    "summary": "Count new and unread messages",
+    "method": "GET",
+    "path": "/v1/mail/counters",
+    "docs": "https://yandex.ru/dev/yandex-360/mail/ru/api/counters/get-counters",
+    "scope": "mail:counters.read",
+    "query": [
+      "mailbox_id"
+    ],
+    "headers": [
+      "X-Org-Id"
+    ]
+  },
+  {
+    "command": "drafts create",
+    "summary": "Save a new draft",
+    "method": "POST",
+    "path": "/v1/mail/drafts",
+    "docs": "https://yandex.ru/dev/yandex-360/mail/ru/api/messages/create-draft",
+    "scope": "mail:drafts.write",
+    "body": [
+      "attachment_stids",
+      "bcc",
+      "cc",
+      "existing_attachments",
+      "from_mailbox",
+      "from_name",
+      "subject",
+      "text",
+      "to"
+    ],
+    "write": true
+  },
+  {
+    "command": "drafts update",
+    "summary": "Replace a draft and clear omitted content and attachments",
+    "method": "PUT",
+    "path": "/v1/mail/drafts/{draft_mid}",
+    "docs": "https://yandex.ru/dev/yandex-360/mail/ru/api/messages/update-draft",
+    "scope": "mail:drafts.write",
+    "body": [
+      "attachment_stids",
+      "bcc",
+      "cc",
+      "existing_attachments",
+      "from_mailbox",
+      "from_name",
+      "subject",
+      "text",
+      "to"
+    ],
+    "write": true
+  },
+  {
+    "command": "filters apply",
+    "summary": "Apply a filter to existing messages",
+    "method": "POST",
+    "path": "/v1/mail/filters/{filter_id}/apply",
+    "docs": "https://yandex.ru/dev/yandex-360/mail/ru/api/filters/apply-filter",
+    "scope": "mail:filters.write",
+    "write": true
+  },
+  {
+    "command": "filters create",
+    "summary": "Create a filter",
+    "method": "POST",
+    "path": "/v1/mail/filters",
+    "docs": "https://yandex.ru/dev/yandex-360/mail/ru/api/filters/post-filters",
+    "scope": "mail:filters.write",
+    "body": [
+      "actions",
+      "conditions",
+      "name",
+      "apply_to",
+      "attachments",
+      "condition_logic",
+      "is_final"
+    ],
+    "required_body": [
+      "actions",
+      "conditions",
+      "name"
+    ],
+    "write": true
+  },
+  {
+    "command": "filters delete",
+    "summary": "Delete a filter",
+    "method": "DELETE",
+    "path": "/v1/mail/filters/{filter_id}",
+    "docs": "https://yandex.ru/dev/yandex-360/mail/ru/api/filters/delete-filter",
+    "scope": "mail:filters.write",
+    "write": true
+  },
+  {
+    "command": "filters disable",
+    "summary": "Disable a filter",
+    "method": "POST",
+    "path": "/v1/mail/filters/{filter_id}/disable",
+    "docs": "https://yandex.ru/dev/yandex-360/mail/ru/api/filters/disable-filter",
+    "scope": "mail:filters.write",
+    "write": true
+  },
+  {
+    "command": "filters enable",
+    "summary": "Enable a filter",
+    "method": "POST",
+    "path": "/v1/mail/filters/{filter_id}/enable",
+    "docs": "https://yandex.ru/dev/yandex-360/mail/ru/api/filters/enable-filter",
+    "scope": "mail:filters.write",
+    "write": true
+  },
+  {
+    "command": "filters list",
+    "summary": "List mailbox filters",
+    "method": "GET",
+    "path": "/v1/mail/filters",
+    "docs": "https://yandex.ru/dev/yandex-360/mail/ru/api/filters/get-filters",
+    "scope": "mail:filters.read"
+  },
+  {
+    "command": "filters order",
+    "summary": "Set the order in which filters run",
+    "method": "PUT",
+    "path": "/v1/mail/filters/order",
+    "docs": "https://yandex.ru/dev/yandex-360/mail/ru/api/filters/put-filters-order",
+    "scope": "mail:filters.write",
+    "body": [
+      "filter_ids"
+    ],
+    "required_body": [
+      "filter_ids"
+    ],
+    "write": true
+  },
+  {
+    "command": "filters update",
+    "summary": "Replace a filter",
+    "method": "PUT",
+    "path": "/v1/mail/filters/{filter_id}",
+    "docs": "https://yandex.ru/dev/yandex-360/mail/ru/api/filters/put-filter",
+    "scope": "mail:filters.write",
+    "body": [
+      "actions",
+      "conditions",
+      "name",
+      "apply_to",
+      "attachments",
+      "condition_logic",
+      "is_final"
+    ],
+    "required_body": [
+      "actions",
+      "conditions",
+      "name"
+    ],
+    "write": true
+  },
+  {
+    "command": "folders create",
+    "summary": "Create a folder",
+    "method": "POST",
+    "path": "/v1/mail/folders",
+    "docs": "https://yandex.ru/dev/yandex-360/mail/ru/api/folders/post-folder",
+    "scope": "mail:folders.write",
+    "query": [
+      "mailbox_id"
+    ],
+    "body": [
+      "name",
+      "parent_folder_id"
+    ],
+    "required_body": [
+      "name"
+    ],
+    "write": true,
+    "headers": [
+      "X-Org-Id"
+    ]
+  },
+  {
+    "command": "folders delete",
+    "summary": "Delete a folder and all its contents",
+    "method": "DELETE",
+    "path": "/v1/mail/folders/{folder_id}",
+    "docs": "https://yandex.ru/dev/yandex-360/mail/ru/api/folders/delete-folder",
+    "scope": "mail:folders.write",
+    "query": [
+      "mailbox_id"
+    ],
+    "write": true,
+    "headers": [
+      "X-Org-Id"
+    ]
+  },
+  {
+    "command": "folders list",
+    "summary": "List mailbox folders",
+    "method": "GET",
+    "path": "/v1/mail/folders",
+    "docs": "https://yandex.ru/dev/yandex-360/mail/ru/api/folders/get-folders",
+    "scope": "mail:folders.read",
+    "query": [
+      "mailbox_id"
+    ],
+    "headers": [
+      "X-Org-Id"
+    ]
+  },
+  {
+    "command": "folders messages",
+    "summary": "List message envelopes in a folder",
+    "method": "GET",
+    "path": "/v1/mail/folders/{folder_id}/envelopes",
+    "docs": "https://yandex.ru/dev/yandex-360/mail/ru/api/folders/get-envelopes",
+    "scope": "mail:messages.read",
+    "query": [
+      "limit",
+      "mailbox_id",
+      "max_received_at",
+      "min_received_at",
+      "offset"
+    ],
+    "headers": [
+      "X-Org-Id"
+    ]
+  },
+  {
+    "command": "folders move",
+    "summary": "Reorder a folder in the folder list",
+    "method": "POST",
+    "path": "/v1/mail/folders/{folder_id}/move",
+    "docs": "https://yandex.ru/dev/yandex-360/mail/ru/api/folders/move-folder",
+    "scope": "mail:folders.write",
+    "query": [
+      "mailbox_id"
+    ],
+    "body": [
+      "previous_folder_id"
+    ],
+    "write": true,
+    "headers": [
+      "X-Org-Id"
+    ]
+  },
+  {
+    "command": "folders unread",
+    "summary": "List unread message envelopes in a folder",
+    "method": "GET",
+    "path": "/v1/mail/folders/{folder_id}/envelopes/unread",
+    "docs": "https://yandex.ru/dev/yandex-360/mail/ru/api/folders/get-unread-envelopes",
+    "scope": "mail:messages.read",
+    "query": [
+      "limit",
+      "mailbox_id",
+      "offset"
+    ],
+    "headers": [
+      "X-Org-Id"
+    ]
+  },
+  {
+    "command": "folders update",
+    "summary": "Set the folder name and parent",
+    "method": "PUT",
+    "path": "/v1/mail/folders/{folder_id}",
+    "docs": "https://yandex.ru/dev/yandex-360/mail/ru/api/folders/put-folder",
+    "scope": "mail:folders.write",
+    "query": [
+      "mailbox_id"
+    ],
+    "body": [
+      "name",
+      "parent_folder_id"
+    ],
+    "required_body": [
+      "name",
+      "parent_folder_id"
+    ],
+    "write": true,
+    "headers": [
+      "X-Org-Id"
+    ]
+  },
+  {
+    "command": "labels create",
+    "summary": "Create a label",
+    "method": "POST",
+    "path": "/v1/mail/labels",
+    "docs": "https://yandex.ru/dev/yandex-360/mail/ru/api/labels/post-label",
+    "scope": "mail:labels.write",
+    "query": [
+      "mailbox_id"
+    ],
+    "body": [
+      "color",
+      "name"
+    ],
+    "required_body": [
+      "color",
+      "name"
+    ],
+    "write": true,
+    "headers": [
+      "X-Org-Id"
+    ]
+  },
+  {
+    "command": "labels delete",
+    "summary": "Delete a label and remove it from all messages",
+    "method": "DELETE",
+    "path": "/v1/mail/labels/{label_id}",
+    "docs": "https://yandex.ru/dev/yandex-360/mail/ru/api/labels/delete-label",
+    "scope": "mail:labels.write",
+    "query": [
+      "mailbox_id"
+    ],
+    "write": true,
+    "headers": [
+      "X-Org-Id"
+    ]
+  },
+  {
+    "command": "labels list",
+    "summary": "List mailbox labels",
+    "method": "GET",
+    "path": "/v1/mail/labels",
+    "docs": "https://yandex.ru/dev/yandex-360/mail/ru/api/labels/get-labels",
+    "scope": "mail:labels.read",
+    "query": [
+      "mailbox_id"
+    ],
+    "headers": [
+      "X-Org-Id"
+    ]
+  },
+  {
+    "command": "labels messages",
+    "summary": "List message envelopes with a label",
+    "method": "GET",
+    "path": "/v1/mail/labels/{label_id}/envelopes",
+    "docs": "https://yandex.ru/dev/yandex-360/mail/ru/api/labels/get-envelopes-label",
+    "scope": "mail:messages.read",
+    "query": [
+      "limit",
+      "mailbox_id",
+      "offset"
+    ],
+    "headers": [
+      "X-Org-Id"
+    ]
+  },
+  {
+    "command": "labels update",
+    "summary": "Change a label's name and color",
+    "method": "PUT",
+    "path": "/v1/mail/labels/{label_id}",
+    "docs": "https://yandex.ru/dev/yandex-360/mail/ru/api/labels/put-label",
+    "scope": "mail:labels.write",
+    "query": [
+      "mailbox_id"
+    ],
+    "body": [
+      "color",
+      "name"
+    ],
+    "required_body": [
+      "color",
+      "name"
+    ],
+    "write": true,
+    "headers": [
+      "X-Org-Id"
+    ]
+  },
+  {
+    "command": "messages add-labels",
+    "summary": "Add labels to messages or threads",
+    "method": "POST",
+    "path": "/v1/mail/messages/add-labels",
+    "docs": "https://yandex.ru/dev/yandex-360/mail/ru/api/messages/add-labels",
+    "scope": "mail:messages.write",
+    "query": [
+      "mailbox_id"
+    ],
+    "body": [
+      "label_ids",
+      "message_ids",
+      "thread_ids"
+    ],
+    "required_body": [
+      "label_ids"
+    ],
+    "write": true,
+    "headers": [
+      "X-Org-Id"
+    ]
+  },
+  {
+    "command": "messages delete",
+    "summary": "Move messages to Trash and permanently delete those already there",
+    "method": "POST",
+    "path": "/v1/mail/messages/delete",
+    "docs": "https://yandex.ru/dev/yandex-360/mail/ru/api/messages/delete-messages",
+    "scope": "mail:messages.write",
+    "query": [
+      "mailbox_id"
+    ],
+    "body": [
+      "message_ids",
+      "thread_ids"
+    ],
+    "write": true,
+    "headers": [
+      "X-Org-Id"
+    ]
+  },
+  {
+    "command": "messages get",
+    "summary": "Get a message envelope",
+    "method": "GET",
+    "path": "/v1/mail/messages/{message_id}/envelope",
+    "docs": "https://yandex.ru/dev/yandex-360/mail/ru/api/messages/get-envelope",
+    "scope": "mail:messages.read",
+    "query": [
+      "mailbox_id"
+    ],
+    "headers": [
+      "X-Org-Id"
+    ]
+  },
+  {
+    "command": "messages headers",
+    "summary": "Get message headers",
+    "method": "GET",
+    "path": "/v1/mail/messages/{message_id}/headers",
+    "docs": "https://yandex.ru/dev/yandex-360/mail/ru/api/messages/get-headers",
+    "scope": "mail:messages.read"
+  },
+  {
+    "command": "messages mark-not-spam",
+    "summary": "Move messages out of Spam to the specified folder or Inbox",
+    "method": "POST",
+    "path": "/v1/mail/messages/mark-not-spam",
+    "docs": "https://yandex.ru/dev/yandex-360/mail/ru/api/messages/mark-not-spam",
+    "scope": "mail:messages.write",
+    "query": [
+      "mailbox_id"
+    ],
+    "body": [
+      "destination_folder_id",
+      "message_ids",
+      "thread_ids"
+    ],
+    "write": true,
+    "headers": [
+      "X-Org-Id"
+    ]
+  },
+  {
+    "command": "messages mark-read",
+    "summary": "Mark messages or threads as read",
+    "method": "POST",
+    "path": "/v1/mail/messages/mark-read",
+    "docs": "https://yandex.ru/dev/yandex-360/mail/ru/api/messages/mark-read",
+    "scope": "mail:messages.write",
+    "query": [
+      "mailbox_id"
+    ],
+    "body": [
+      "message_ids",
+      "thread_ids"
+    ],
+    "write": true,
+    "headers": [
+      "X-Org-Id"
+    ]
+  },
+  {
+    "command": "messages mark-spam",
+    "summary": "Mark messages as spam and move them to Spam",
+    "method": "POST",
+    "path": "/v1/mail/messages/mark-spam",
+    "docs": "https://yandex.ru/dev/yandex-360/mail/ru/api/messages/mark-spam",
+    "scope": "mail:messages.write",
+    "query": [
+      "mailbox_id"
+    ],
+    "body": [
+      "message_ids",
+      "thread_ids"
+    ],
+    "write": true,
+    "headers": [
+      "X-Org-Id"
+    ]
+  },
+  {
+    "command": "messages mark-unread",
+    "summary": "Mark messages or threads as unread",
+    "method": "POST",
+    "path": "/v1/mail/messages/mark-unread",
+    "docs": "https://yandex.ru/dev/yandex-360/mail/ru/api/messages/mark-unread",
+    "scope": "mail:messages.write",
+    "query": [
+      "mailbox_id"
+    ],
+    "body": [
+      "message_ids",
+      "thread_ids"
+    ],
+    "write": true,
+    "headers": [
+      "X-Org-Id"
+    ]
+  },
+  {
+    "command": "messages move",
+    "summary": "Move messages to a folder and optionally change their tab",
+    "method": "POST",
+    "path": "/v1/mail/messages/move",
+    "docs": "https://yandex.ru/dev/yandex-360/mail/ru/api/messages/move-messages",
+    "scope": "mail:messages.write",
+    "query": [
+      "mailbox_id"
+    ],
+    "body": [
+      "destination_folder_id",
+      "destination_tab_type",
+      "message_ids",
+      "thread_ids"
+    ],
+    "required_body": [
+      "destination_folder_id"
+    ],
+    "write": true,
+    "headers": [
+      "X-Org-Id"
+    ]
+  },
+  {
+    "command": "messages purge",
+    "summary": "Permanently delete messages or threads without using Trash",
+    "method": "POST",
+    "path": "/v1/mail/messages/purge",
+    "docs": "https://yandex.ru/dev/yandex-360/mail/ru/api/messages/purge-messages",
+    "scope": "mail:messages.write",
+    "query": [
+      "mailbox_id"
+    ],
+    "body": [
+      "message_ids",
+      "thread_ids"
+    ],
+    "write": true,
+    "headers": [
+      "X-Org-Id"
+    ]
+  },
+  {
+    "command": "messages remove-labels",
+    "summary": "Remove labels from messages or threads",
+    "method": "POST",
+    "path": "/v1/mail/messages/remove-labels",
+    "docs": "https://yandex.ru/dev/yandex-360/mail/ru/api/messages/remove-labels",
+    "scope": "mail:messages.write",
+    "query": [
+      "mailbox_id"
+    ],
+    "body": [
+      "label_ids",
+      "message_ids",
+      "thread_ids"
+    ],
+    "required_body": [
+      "label_ids"
+    ],
+    "write": true,
+    "headers": [
+      "X-Org-Id"
+    ]
+  },
+  {
+    "command": "messages source",
+    "summary": "Get the original message source including headers",
+    "method": "GET",
+    "path": "/v1/mail/messages/{message_id}/source",
+    "docs": "https://yandex.ru/dev/yandex-360/mail/ru/api/messages/get-source",
+    "scope": "mail:messages.read",
+    "query": [
+      "mailbox_id"
+    ],
+    "headers": [
+      "X-Org-Id"
+    ]
+  },
+  {
+    "command": "messages text",
+    "summary": "Get the text parts of a message",
+    "method": "GET",
+    "path": "/v1/mail/messages/{message_id}/text-parts",
+    "docs": "https://yandex.ru/dev/yandex-360/mail/ru/api/messages/get-text-parts",
+    "scope": "mail:messages.read"
+  },
+  {
+    "command": "messages unread",
+    "summary": "List unread message envelopes",
+    "method": "GET",
+    "path": "/v1/mail/envelopes/unread",
+    "docs": "https://yandex.ru/dev/yandex-360/mail/ru/api/messages/get-unread-envelopes",
+    "scope": "mail:messages.read",
+    "query": [
+      "limit",
+      "mailbox_id",
+      "offset"
+    ],
+    "headers": [
+      "X-Org-Id"
+    ]
+  },
+  {
+    "command": "messages with-attachments",
+    "summary": "List envelopes of messages with attachments",
+    "method": "GET",
+    "path": "/v1/mail/envelopes/with-attaches",
+    "docs": "https://yandex.ru/dev/yandex-360/mail/ru/api/messages/get-envelopes-with-attaches",
+    "scope": "mail:messages.read",
+    "query": [
+      "limit",
+      "mailbox_id",
+      "offset"
+    ],
+    "headers": [
+      "X-Org-Id"
+    ]
+  },
+  {
+    "command": "search",
+    "summary": "Find message envelopes matching all supplied filters",
+    "method": "GET",
+    "path": "/v1/mail/envelopes/search",
+    "docs": "https://yandex.ru/dev/yandex-360/mail/ru/api/messages/search",
+    "scope": "mail:messages.read",
+    "query": [
+      "body_query",
+      "folder_id",
+      "from_query",
+      "limit",
+      "max_received_at",
+      "min_received_at",
+      "offset",
+      "recipients_query",
+      "search_only_with_attachments",
+      "subject_query"
+    ]
+  },
+  {
+    "command": "send",
+    "summary": "Send a message using the supplied content",
+    "method": "POST",
+    "path": "/v1/mail/messages/send",
+    "docs": "https://yandex.ru/dev/yandex-360/mail/ru/api/messages/send",
+    "scope": "mail:messages.send",
+    "body": [
+      "attachment_stids",
+      "bcc",
+      "cc",
+      "draft_mid",
+      "from_email",
+      "from_name",
+      "subject",
+      "text",
+      "to"
+    ],
+    "write": true,
+    "headers": [
+      "Idempotency-Key"
+    ],
+    "required_headers": [
+      "Idempotency-Key"
+    ]
+  },
+  {
+    "command": "settings get",
+    "summary": "Get mailbox settings",
+    "method": "GET",
+    "path": "/v1/mail/settings",
+    "docs": "https://yandex.ru/dev/yandex-360/mail/ru/api/settings/get-settings",
+    "scope": "mail:settings.read"
+  },
+  {
+    "command": "settings update",
+    "summary": "Update selected mailbox settings",
+    "method": "PATCH",
+    "path": "/v1/mail/settings",
+    "docs": "https://yandex.ru/dev/yandex-360/mail/ru/api/settings/update-settings",
+    "scope": "mail:settings.write",
+    "body": [
+      "is_cryptosign_sign_outgoing_enabled",
+      "is_cryptosign_verify_incoming_enabled",
+      "is_imap_autoexpunge_enabled",
+      "is_imap_enabled",
+      "is_pop3_enabled"
+    ],
+    "write": true
+  },
+  {
+    "command": "signatures list",
+    "summary": "List sender signatures",
+    "method": "GET",
+    "path": "/v1/mail/signatures",
+    "docs": "https://yandex.ru/dev/yandex-360/mail/ru/api/signatures/get-signatures",
+    "scope": "mail:signatures.read"
+  },
+  {
+    "command": "signatures set",
+    "summary": "Replace all sender signatures",
+    "method": "PUT",
+    "path": "/v1/mail/signatures",
+    "docs": "https://yandex.ru/dev/yandex-360/mail/ru/api/signatures/put-signatures",
+    "scope": "mail:signatures.write",
+    "body": [
+      "items"
+    ],
+    "required_body": [
+      "items"
+    ],
+    "write": true
+  },
+  {
+    "command": "tabs list",
+    "summary": "List tabs with total and unread message counts",
+    "method": "GET",
+    "path": "/v1/mail/tabs",
+    "docs": "https://yandex.ru/dev/yandex-360/mail/ru/api/tabs/get-tabs",
+    "scope": "mail:tabs.read",
+    "query": [
+      "mailbox_id"
+    ],
+    "headers": [
+      "X-Org-Id"
+    ]
+  },
+  {
+    "command": "tabs messages",
+    "summary": "List message envelopes in a tab",
+    "method": "GET",
+    "path": "/v1/mail/tabs/{tab_type}/envelopes",
+    "docs": "https://yandex.ru/dev/yandex-360/mail/ru/api/tabs/get-envelopes-tab",
+    "scope": "mail:messages.read",
+    "query": [
+      "limit",
+      "mailbox_id",
+      "max_received_at",
+      "min_received_at",
+      "offset"
+    ],
+    "headers": [
+      "X-Org-Id"
+    ]
+  },
+  {
+    "command": "tabs unread",
+    "summary": "List unread message envelopes in a tab",
+    "method": "GET",
+    "path": "/v1/mail/tabs/{tab_type}/envelopes/unread",
+    "docs": "https://yandex.ru/dev/yandex-360/mail/ru/api/tabs/get-unread-envelopes-tab",
+    "scope": "mail:messages.read",
+    "query": [
+      "limit",
+      "mailbox_id",
+      "offset"
+    ],
+    "headers": [
+      "X-Org-Id"
+    ]
+  },
+  {
+    "command": "threads messages",
+    "summary": "List message envelopes in a thread",
+    "method": "GET",
+    "path": "/v1/mail/threads/{thread_id}/envelopes",
+    "docs": "https://yandex.ru/dev/yandex-360/mail/ru/api/threads/get-envelopes-thread",
+    "scope": "mail:messages.read",
+    "query": [
+      "limit",
+      "mailbox_id",
+      "offset"
+    ],
+    "headers": [
+      "X-Org-Id"
+    ]
+  },
+  {
+    "command": "users mail-lists",
+    "summary": "List available mailing lists in an organization",
+    "method": "GET",
+    "path": "/v1/mail/organizations/{org_id}/mail-lists",
+    "docs": "https://yandex.ru/dev/yandex-360/mail/ru/api/user/mail-lists",
+    "scope": "mail:info.read",
+    "query": [
+      "iteration_key",
+      "limit"
+    ]
+  },
+  {
+    "command": "users me",
+    "summary": "Get the current user's email addresses",
+    "method": "GET",
+    "path": "/v1/mail/user-info",
+    "docs": "https://yandex.ru/dev/yandex-360/mail/ru/api/user/get-user-info",
+    "scope": "mail:info.read"
+  },
+  {
+    "command": "users shared-mailboxes",
+    "summary": "List accessible shared mailboxes and roles in an organization",
+    "method": "GET",
+    "path": "/v1/mail/organizations/{org_id}/shared-mailboxes",
+    "docs": "https://yandex.ru/dev/yandex-360/mail/ru/api/user/shared-mailboxes",
+    "scope": "mail:info.read",
+    "query": [
+      "iteration_key",
+      "limit"
+    ]
+  },
+  {
+    "command": "whitelist add",
+    "summary": "Add a sender to the whitelist",
+    "method": "PUT",
+    "path": "/v1/mail/filters/whitelist/{email}",
+    "docs": "https://yandex.ru/dev/yandex-360/mail/ru/api/filters/put-filters-whitelist",
+    "scope": "mail:senders.write",
+    "write": true
+  },
+  {
+    "command": "whitelist list",
+    "summary": "List trusted senders",
+    "method": "GET",
+    "path": "/v1/mail/filters/whitelist",
+    "docs": "https://yandex.ru/dev/yandex-360/mail/ru/api/filters/get-filters-whitelist",
+    "scope": "mail:senders.read"
+  },
+  {
+    "command": "whitelist remove",
+    "summary": "Remove a sender from the whitelist",
+    "method": "DELETE",
+    "path": "/v1/mail/filters/whitelist/{email}",
+    "docs": "https://yandex.ru/dev/yandex-360/mail/ru/api/filters/delete-filters-whitelist",
+    "scope": "mail:senders.write",
+    "write": true
+  }
+]
