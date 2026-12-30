@@ -3,6 +3,7 @@ name = "yandex-mail-cli"
 version = "0.1.0"
 edition = "2024"
 description = "Yandex Mail REST API client"
+license = "MIT"
 publish = false
 
 [lib]

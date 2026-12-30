@@ -71,3 +71,7 @@ cargo test --locked
 ```
 
 With Node.js 18+, run `node scripts/check-api.mjs` against public documentation or append `--cache DIR` to use saved HTML. See [architecture](docs/architecture.md) and [contributing](CONTRIBUTING.md).
+
+## License
+
+[MIT](LICENSE)
