@@ -71,3 +71,7 @@ cargo test --locked
 ```
 
 Для сверки с публичной документацией выполните `node scripts/check-api.mjs` с Node.js 18+. Для сохранённых HTML-страниц добавьте `--cache DIR`. См. [архитектуру](docs/architecture.md) и [правила участия](CONTRIBUTING.md).
+
+## Лицензия
+
+[MIT](LICENSE)
